@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Focus the Hyprland window behind the notification you just clicked.
+
+swaync runs this as a script with `run-on = "action"`, i.e. on every
+notification action invocation, including a click on the notification body.
+swaync never tells the sender how to raise itself on Wayland (no
+xdg-activation token in 0.10.x), so we do the raising via compositor IPC.
+
+Exit status is always 0: a missing match must not produce an error toast.
+"""
+
+import json
+import os
+import re
+import subprocess
+import sys
+
+
+def norm(value):
+    return re.sub(r"[^a-z0-9]", "", (value or "").lower())
+
+
+def hyprctl(*args):
+    return subprocess.run(("hyprctl",) + args, capture_output=True, text=True, timeout=3)
+
+
+def main():
+    app = norm(os.environ.get("SWAYNC_APP_NAME"))
+    desktop = norm(re.sub(r"\.desktop$", "", os.environ.get("SWAYNC_DESKTOP_ENTRY", ""), flags=re.I))
+    keys = [k for k in (desktop, app) if len(k) >= 3]
+    if not keys:
+        return 0
+
+    try:
+        clients = json.loads(hyprctl("clients", "-j").stdout)
+    except (ValueError, OSError, subprocess.SubprocessError):
+        return 0
+
+    best = None  # (score, -focusHistoryID, address)
+    for client in clients:
+        if not client.get("mapped") or client.get("hidden"):
+            continue
+        class_ = norm(client.get("class"))
+        initial_class = norm(client.get("initialClass"))
+        title = norm(client.get("title"))
+        score = 0
+        for key in keys:
+            if key in (class_, initial_class):
+                score = max(score, 100)
+            elif class_ and (key in class_ or class_ in key):
+                score = max(score, 80)
+            elif initial_class and (key in initial_class or initial_class in key):
+                score = max(score, 80)
+            elif title and key in title:
+                score = max(score, 40)
+        if score:
+            candidate = (score, -client.get("focusHistoryID", -1), client["address"])
+            if best is None or candidate > best:
+                best = candidate
+
+    if best is None:
+        return 0
+
+    address = best[2]
+    # Hyprland 0.56+ only accepts the Lua dispatcher form here.
+    result = hyprctl("dispatch", 'hl.dsp.focus({ window = "address:%s" })' % address)
+    if result.returncode != 0 or "ok" not in result.stdout:
+        hyprctl("dispatch", "focuswindow address:%s" % address)
+    return 0
+
+
+sys.exit(main())

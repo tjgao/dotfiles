@@ -30,6 +30,10 @@
         "example-script": {
             "exec": "echo 'Do something...'",
             "urgency": "Normal"
+        },
+        "focus-app": {
+            "exec": "/home/tiejun/.local/bin/swaync-focus-app",
+            "run-on": "action"
         }
     },
     "notification-visibility": {
@@ -79,7 +83,7 @@
                     "command": "amixer set Capture toggle"
                 },
                 {
-                    "label": "   ",
+                    "label": "  ",
                     "command": "nm-connection-editor"
                 },
                 {
