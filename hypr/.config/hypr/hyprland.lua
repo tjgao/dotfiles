@@ -126,9 +126,11 @@ hl.config({
         disable_splash_rendering = true,
         disable_hyprland_logo = true,
         allow_session_lock_restore = true,
-        -- Let apps that legitimately request focus (xdg-activation, _NET_ACTIVE_WINDOW)
-        -- actually raise themselves. Needed for "click notification -> open the app".
-        focus_on_activate = true,
+        -- Never let an activation request (e.g. an app posting a notification)
+        -- move focus by itself: that would switch workspaces unrequested.
+        -- Clicking a notification focuses its source window via the swaync
+        -- `focus-app` script (run-on = "action") instead.
+        focus_on_activate = false,
     },
 
     binds = {
