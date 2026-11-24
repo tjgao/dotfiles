@@ -1,0 +1,14 @@
+# Runtime state and logs; only config.toml belongs in the repo.
+*.log
+*.sock
+.plugins.lock
+plugins.json
+session.json
+session-snapshots/
+sessions/
+config.toml.bak-*
+
+# Plugin installations and locks are machine-managed.
+# Keep only user-editable plugin configuration.
+plugins/*
+!plugins/config/
