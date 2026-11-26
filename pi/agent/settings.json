@@ -1,0 +1,19 @@
+{
+  "lastChangelogVersion": "1.6.1",
+  "defaultProvider": "deepseek",
+  "defaultModel": "deepseek-flash",
+  "defaultThinkingLevel": "medium",
+  "packages": [
+    "npm:auto-permission-system",
+    "npm:pi-web-access",
+    "npm:pi-open-tui",
+    "npm:pi-subagents",
+    "npm:pi-lens",
+    "npm:pi-hashline-edit-pro"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:auto-permission-system\",\"scope\":\"user\"}": "7.1.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-open-tui\",\"scope\":\"user\"}": "0.4.7"
+  }
+}
