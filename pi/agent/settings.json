@@ -9,11 +9,19 @@
     "npm:pi-open-tui",
     "npm:pi-subagents",
     "npm:pi-lens",
-    "npm:pi-hashline-edit-pro"
+    "npm:pi-hashline-edit-pro",
+    "npm:pi-background-tasks",
+    "npm:pi-compact-tools",
+    "npm:pi-smart-compact",
+    "npm:@hypabolic/pi-hypa"
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:auto-permission-system\",\"scope\":\"user\"}": "7.1.0",
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
-    "{\"source\":\"npm:pi-open-tui\",\"scope\":\"user\"}": "0.4.7"
+    "{\"source\":\"npm:pi-open-tui\",\"scope\":\"user\"}": "0.4.7",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.2",
+    "{\"source\":\"npm:pi-compact-tools\",\"scope\":\"user\"}": "0.18.0",
+    "{\"source\":\"npm:pi-smart-compact\",\"scope\":\"user\"}": "10.9.0"
   }
 }
