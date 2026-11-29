@@ -8,7 +8,9 @@
             "hyprland/window"
         ],
         "modules-center": [
+            "custom/media-prev",
             "mpris",
+            "custom/media-next",
             "custom/ws1",
             "custom/ws2",
             "custom/ws3",
@@ -196,5 +198,16 @@
             "return-type": "json",
             "tooltip": true,
             "on-click": "hyprctl dispatch hl.dsp.focus{workspace=10}"
+        }
+,
+        "custom/media-prev": {
+            "format": "",
+            "tooltip": false,
+            "on-click": "playerctld unshift"
+        },
+        "custom/media-next": {
+            "format": "",
+            "tooltip": false,
+            "on-click": "playerctld shift"
         }
 }

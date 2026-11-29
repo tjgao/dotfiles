@@ -228,6 +228,23 @@ window#waybar.hidden {
     color: @fg-faint;
 }
 
+/* player switching — the same trick swaync's < > arrows use: playerctld shift */
+#custom-media-prev,
+#custom-media-next {
+    padding: 0 9px;
+    margin: 3px 0;
+    border-radius: 12px;
+    color: @fg-faint;
+    transition-property: background-color, color;
+    transition-duration: 140ms;
+}
+
+#custom-media-prev:hover,
+#custom-media-next:hover {
+    background-color: @surface-hi;
+    color: @accent;
+}
+
 #mode {
     padding: 0 12px;
     margin: 3px;
