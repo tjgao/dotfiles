@@ -8,9 +8,6 @@
             "hyprland/window"
         ],
         "modules-center": [
-            "custom/media-prev",
-            "mpris",
-            "custom/media-next",
             "custom/ws1",
             "custom/ws2",
             "custom/ws3",
@@ -25,6 +22,9 @@
             "tray",
         ],
         "modules-right": [
+            "custom/media-prev",
+            "mpris",
+            "custom/media-next",
             "cpu",
             "memory",
             "pulseaudio",
@@ -36,8 +36,8 @@
         ],
         "hyprland/window": {
             "format": "{}",
-            "max-length": 50,
-            "rewrite": { "": " " },
+            "max-length": 100,
+            // "rewrite": { "": " " },
             "separate-outputs": true,
         },
         "clock": {
@@ -124,11 +124,10 @@
             "on-scroll-down": "playerctl next",
         },
         "custom/logo": {
-            "format": "",
+            "format": "",
             "tooltip": false,
             "on-click": "rofi -show-icons -show drun",
-        }
-,
+        },
         "custom/ws1": {
             "exec": "~/.config/waybar/scripts/workspaces.sh 1",
             "signal": 8,
@@ -198,15 +197,20 @@
             "return-type": "json",
             "tooltip": true,
             "on-click": "hyprctl dispatch hl.dsp.focus{workspace=10}"
-        }
-,
+        },
         "custom/media-prev": {
-            "format": "",
+            "exec": "playerctl status 2>/dev/null | grep -qE '^(Playing|Paused)' && printf '\\357\\201\\223'",
+            "format": "{}",
+            "hide-empty-text": true,
+            "interval": 2,
             "tooltip": false,
             "on-click": "playerctld unshift"
         },
         "custom/media-next": {
-            "format": "",
+            "exec": "playerctl status 2>/dev/null | grep -qE '^(Playing|Paused)' && printf '\\357\\201\\224'",
+            "format": "{}",
+            "hide-empty-text": true,
+            "interval": 2,
             "tooltip": false,
             "on-click": "playerctld shift"
         }
