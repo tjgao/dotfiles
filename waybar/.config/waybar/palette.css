@@ -1,0 +1,29 @@
+/* ─────────────────────────────────────────────────────────────────────
+   palette.css — the only file you need to touch to retheme the bar.
+   Glassy dark neutral + one accent. Swap @accent / @fg to change mood.
+   ───────────────────────────────────────────────────────────────────── */
+
+/* surfaces */
+@define-color bg           rgba(24, 27, 36, 0.94);
+@define-color bg-solid     #171a22;
+@define-color surface      rgba(255, 255, 255, 0.075);
+@define-color surface-hi   rgba(255, 255, 255, 0.14);
+@define-color divider      rgba(255, 255, 255, 0.13);
+@define-color edge         rgba(255, 255, 255, 0.26);
+@define-color shadow       rgba(0, 0, 0, 0.45);
+
+/* text */
+@define-color fg           #e7ebf2;
+@define-color fg-dim       #aab3c2;
+@define-color fg-faint     #8b95a3;
+
+/* accent */
+@define-color accent       #f5cba7;
+@define-color accent-soft  rgba(245, 203, 167, 0.18);
+@define-color accent-ink   #1a1108;
+
+/* states */
+@define-color ok           #a6da95;
+@define-color warn         #eed49f;
+@define-color crit         #ed8796;
+@define-color crit-soft    rgba(237, 135, 150, 0.16);

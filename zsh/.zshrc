@@ -206,10 +206,3 @@ _my_expand_or_complete() {
 zle -N _my_expand_or_complete
 bindkey '^I' _my_expand_or_complete
 
-# pnpm
-export PNPM_HOME="/home/tiejun/.local/share/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-# pnpm end

@@ -1,0 +1,19 @@
+/* minimal — only the middle cluster gets a surface; sides float as bare text. */
+
+.modules-left,
+.modules-right {
+    background: transparent;
+    border: none;
+    padding: 0 8px;
+    margin: 0;
+    box-shadow: none;
+}
+
+.modules-center {
+    background: @bg;
+    border: 1px solid @edge;
+    border-radius: 19px;
+    padding: 0 6px;
+    margin: 3px 0;
+    box-shadow: 0 3px 12px @shadow;
+}

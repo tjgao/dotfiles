@@ -1,3 +1,414 @@
-/* @import '../../.cache/wal/colors-waybar.css'; */
-@import 'themes/nova-dark/notifications.css';
-@import 'themes/nova-dark/central_control.css';
+/* ─────────────────────────────────────────────────────────────────────
+   swaync — glass cards, same tokens as the waybar palette.
+   Panel: quick toggles -> player -> sliders -> dnd -> notifications
+   ───────────────────────────────────────────────────────────────────── */
+/* @import 'themes/nova-dark/notificiations.css' */
+/* @import 'themes/nova-dark/central_control.css' */
+
+@define-color bg           rgba(20, 23, 31, 0.97);
+@define-color bg-solid     #14161a;
+@define-color surface      rgba(255, 255, 255, 0.055);
+@define-color surface-hi   rgba(255, 255, 255, 0.10);
+@define-color divider      rgba(255, 255, 255, 0.10);
+@define-color fg           #e7ebf2;
+@define-color fg-dim       #9aa3b2;
+@define-color fg-faint     #667080;
+@define-color accent       #f5cba7;
+@define-color accent-soft  rgba(245, 203, 167, 0.18);
+@define-color accent-ink   #1a1108;
+@define-color crit         #ed8796;
+@define-color crit-soft    rgba(237, 135, 150, 0.18);
+
+* {
+    all: unset;
+    color: @fg;
+    font-family: "Iosevka Nerd Font", "Cantarell", sans-serif;
+    font-size: 15px;
+    transition-property: background-color, color;
+    transition-duration: 160ms;
+}
+
+.blank-window {
+    background: transparent;
+}
+
+/* ── panel ──────────────────────────────────────────────────────────── */
+
+.control-center {
+    background: @bg;
+    border: 1px solid @divider;
+    border-radius: 22px;
+    padding: 8px;
+    margin: 10px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+}
+
+.control-center-list {
+    background: transparent;
+}
+
+.control-center-list-placeholder {
+    color: @fg-faint;
+    padding: 24px;
+}
+
+/* ── headers / clear button ─────────────────────────────────────────── */
+
+.widget-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 10px 10px 2px 10px;
+    color: @fg;
+}
+
+.widget-title > button {
+    background: @surface;
+    border-radius: 12px;
+    padding: 4px 14px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: @fg-dim;
+}
+
+.widget-title > button:hover {
+    background: @surface-hi;
+    color: @fg;
+}
+
+.widget-title > button:active {
+    background: @accent-soft;
+    color: @accent;
+}
+
+/* ── do not disturb ─────────────────────────────────────────────────── */
+
+.widget-dnd {
+    margin: 8px 10px;
+    font-size: 0.95rem;
+    color: @fg-dim;
+}
+
+.widget-dnd > switch {
+    background: @surface;
+    border-radius: 999px;
+    padding: 2px;
+    min-width: 42px;
+    min-height: 20px;
+}
+
+.widget-dnd > switch:hover {
+    background: @surface-hi;
+}
+
+.widget-dnd > switch:checked {
+    background: @accent-soft;
+}
+
+.widget-dnd > switch slider {
+    background: @fg-faint;
+    border-radius: 999px;
+    min-width: 18px;
+    min-height: 18px;
+}
+
+.widget-dnd > switch:checked slider {
+    background: @accent;
+}
+
+/* ── quick toggle grid ──────────────────────────────────────────────── */
+
+.widget-buttons-grid {
+    background: transparent;
+    padding: 2px;
+    margin: 4px;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button {
+    background: @surface;
+    border-radius: 16px;
+    margin: 5px;
+    padding: 10px 0;
+    min-width: 58px;
+    min-height: 44px;
+    font-size: 1.15rem;
+    color: @fg-dim;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+    background: @surface-hi;
+    color: @fg;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:active,
+.widget-buttons-grid > flowbox > flowboxchild > button:checked {
+    background: @accent-soft;
+    color: @accent;
+}
+
+/* ── music player ───────────────────────────────────────────────────── */
+
+.widget-mpris {
+    background: @surface;
+    border-radius: 18px;
+    margin: 6px;
+    padding: 6px;
+}
+
+.widget-mpris-player {
+    background: transparent;
+    border-radius: 16px;
+    padding: 4px 8px;
+    margin: 2px;
+}
+
+.widget-mpris-album-art {
+    border-radius: 14px;
+    margin-right: 10px;
+}
+
+.widget-mpris-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: @fg;
+}
+
+.widget-mpris-subtitle {
+    font-size: 0.85rem;
+    color: @fg-dim;
+}
+
+.widget-mpris > box > button,
+.widget-mpris button {
+    border-radius: 999px;
+    padding: 6px;
+    color: @fg-dim;
+    margin: 0 2px;
+}
+
+.widget-mpris button:hover {
+    background: @surface-hi;
+    color: @accent;
+}
+
+/* ── sliders ────────────────────────────────────────────────────────── */
+
+.widget-volume,
+.widget-backlight {
+    background: @surface;
+    border-radius: 16px;
+    margin: 6px;
+    padding: 8px 10px;
+    color: @fg-dim;
+}
+
+.widget-volume > box > button,
+.widget-backlight > box > button {
+    color: @fg-dim;
+    border-radius: 999px;
+    padding: 4px;
+}
+
+.widget-volume > box > button:hover,
+.widget-backlight > box > button:hover {
+    background: @surface-hi;
+    color: @fg;
+}
+
+scale trough,
+progressbar trough {
+    background: @surface-hi;
+    border-radius: 999px;
+    min-height: 8px;
+}
+
+scale highlight,
+progressbar progress {
+    background: @accent;
+    border-radius: 999px;
+}
+
+scale slider {
+    background: @fg;
+    border-radius: 999px;
+    min-width: 14px;
+    min-height: 14px;
+    margin: -5px;
+    box-shadow: none;
+    border: none;
+}
+
+/* ── notifications in the panel ─────────────────────────────────────── */
+
+.control-center .notification-row {
+    background: transparent;
+    outline: none;
+    margin: 0;
+    padding: 0;
+}
+
+.control-center .notification-row .notification-background {
+    background: @surface;
+    border-radius: 16px;
+    margin: 5px 4px;
+    padding: 1px;
+}
+
+.control-center .notification-row .notification-background:hover {
+    background: @surface-hi;
+}
+
+.control-center .notification-row .notification-background .notification {
+    border-radius: 15px;
+    padding: 2px;
+}
+
+.control-center .notification-row .notification-background .notification.critical {
+    background: @crit-soft;
+    border: 1px solid rgba(237, 135, 150, 0.35);
+    border-radius: 15px;
+}
+
+.notification-content {
+    margin: 8px;
+    padding: 2px;
+}
+
+.floating-notifications.background .notification-row .notification-content {
+    margin: 10px;
+}
+
+.notification-default-action {
+    border-radius: 15px;
+}
+
+/* swaync collapses label rows without an explicit min-height (all: unset above) */
+.control-center .notification-row .notification-background .notification > *:last-child > * {
+    min-height: 3.2em;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification > *:last-child > * {
+    min-height: 3.2em;
+}
+
+.summary {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: @fg;
+}
+
+.body {
+    font-size: 0.88rem;
+    color: @fg-dim;
+}
+
+.time {
+    font-size: 0.75rem;
+    color: @fg-faint;
+}
+
+.image,
+.app-icon {
+    margin: 8px 12px 8px 4px;
+}
+
+.notification-action {
+    background: @surface-hi;
+    border-radius: 12px;
+    margin: 6px 8px;
+    padding: 6px 10px;
+    color: @fg;
+    font-size: 0.85rem;
+}
+
+.notification-action:hover {
+    background: @accent-soft;
+    color: @accent;
+}
+
+.close-button {
+    border-radius: 999px;
+    padding: 4px;
+    margin: 4px;
+    color: @fg-faint;
+}
+
+.close-button:hover {
+    background: @surface-hi;
+    color: @fg;
+}
+
+/* ── expanded group headers ─────────────────────────────────────────── */
+
+.notification-group {
+    margin: 2px 4px;
+}
+
+.notification-group-headers {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: @fg-dim;
+}
+
+.notification-group-icon {
+    color: @fg-dim;
+}
+
+.notification-group-collapse-button,
+.notification-group-close-all-button {
+    border-radius: 999px;
+    padding: 4px;
+    margin: 2px 4px;
+    color: @fg-faint;
+}
+
+.notification-group-collapse-button:hover,
+.notification-group-close-all-button:hover {
+    background: @surface-hi;
+    color: @fg;
+}
+
+/* ── floating popups ────────────────────────────────────────────────── */
+
+.floating-notifications.background .notification-row .notification-background {
+    background: @bg;
+    border: 1px solid @divider;
+    border-radius: 18px;
+    margin: 10px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+
+.floating-notifications.background .notification-row .notification-background .notification {
+    border-radius: 17px;
+    padding: 2px;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification.critical {
+    background: @crit-soft;
+    border: 1px solid rgba(237, 135, 150, 0.35);
+    border-radius: 17px;
+}
+
+.floating-notifications.background .notification-row .summary {
+    font-size: 1rem;
+}
+
+/* ── inhibitors / misc widgets ──────────────────────────────────────── */
+
+.widget-inhibitors > button {
+    background: @surface;
+    border-radius: 12px;
+    padding: 6px 12px;
+    margin: 4px;
+    color: @fg-dim;
+}
+
+.widget-inhibitors > button:hover {
+    background: @surface-hi;
+    color: @fg;
+}
+
+.widget-label {
+    margin: 4px 8px;
+    font-size: 0.85rem;
+    color: @fg-faint;
+}

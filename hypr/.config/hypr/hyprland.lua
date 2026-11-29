@@ -234,6 +234,8 @@ hl.on("hyprland.start", function()
 
     hl.exec_cmd("waybar")
     hl.exec_cmd("swaync")
+    -- Push workspace-button refreshes to waybar on compositor events (no polling)
+    hl.exec_cmd(home .. "/.config/waybar/scripts/ws-watch.sh")
     hl.exec_cmd("fcitx5")
     -- hl.exec_cmd("hypridle >> /tmp/hypridle.log")
     hl.exec_cmd("hyprpaper")

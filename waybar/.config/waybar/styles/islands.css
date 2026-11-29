@@ -1,0 +1,12 @@
+/* islands — three separate pills (left / center / right) with gaps between them. */
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: @bg;
+    border: 1px solid @edge;
+    border-radius: 19px;
+    padding: 0 4px;
+    margin: 3px 4px;
+    box-shadow: 0 3px 12px @shadow;
+}

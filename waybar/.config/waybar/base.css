@@ -1,0 +1,255 @@
+/* ─────────────────────────────────────────────────────────────────────
+   base.css — shared typography + module internals for every variant.
+   Import order (see style.css): palette -> base -> styles/<variant>
+   ───────────────────────────────────────────────────────────────────── */
+
+window#waybar {
+    background: transparent;
+    color: @fg;
+    font-family: "Iosevka Nerd Font", "Cantarell", sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+window#waybar.empty,
+window#waybar.hidden {
+    background: transparent;
+}
+
+/* ── generic module ─────────────────────────────────────────────────── */
+
+#window,
+#cpu,
+#memory,
+#temperature,
+#network,
+#pulseaudio,
+#battery,
+#clock,
+#tray,
+#idle_inhibitor {
+    padding: 0 14px;
+    margin: 3px 0;
+    border-radius: 12px;
+    color: @fg-dim;
+    transition-property: background-color, color;
+    transition-duration: 150ms;
+}
+
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#network:hover,
+#pulseaudio:hover,
+#battery:hover,
+#clock:hover,
+#idle_inhibitor:hover {
+    background-color: @surface-hi;
+}
+
+#window {
+    padding: 0 14px 0 12px;
+    color: @fg-dim;
+}
+
+#window.empty {
+    padding: 0 8px;
+    color: @fg-faint;
+}
+
+/* ── workspaces ─────────────────────────────────────────────────────── */
+/* Ten custom modules (scripts/workspaces.sh) instead of the built-in module:
+   the built-in one activates workspaces with a legacy "dispatch workspace N"
+   string, which Hyprland 0.56 rejects as invalid Lua, so clicks did nothing.
+   focused / occupied / empty arrive as the JSON "class" from the script. */
+
+#custom-ws1, #custom-ws2, #custom-ws3, #custom-ws4,
+#custom-ws5, #custom-ws6, #custom-ws7, #custom-ws8,
+#custom-ws9, #custom-ws10 {
+    padding: 0 9px;
+    margin: 3px 1px;
+    min-width: 24px;
+    border-radius: 10px;
+    font-size: 22px;
+    color: @fg-dim;
+    background: @surface-hi;
+    transition-property: background-color, color;
+    transition-duration: 140ms;
+}
+
+#custom-ws1.empty, #custom-ws2.empty, #custom-ws3.empty, #custom-ws4.empty,
+#custom-ws5.empty, #custom-ws6.empty, #custom-ws7.empty, #custom-ws8.empty,
+#custom-ws9.empty, #custom-ws10.empty {
+    background: transparent;
+    color: @fg-faint;
+}
+
+#custom-ws1:hover, #custom-ws2:hover, #custom-ws3:hover, #custom-ws4:hover,
+#custom-ws5:hover, #custom-ws6:hover, #custom-ws7:hover, #custom-ws8:hover,
+#custom-ws9:hover, #custom-ws10:hover {
+    background: @surface-hi;
+    color: @fg;
+}
+
+#custom-ws1.focused, #custom-ws2.focused, #custom-ws3.focused, #custom-ws4.focused,
+#custom-ws5.focused, #custom-ws6.focused, #custom-ws7.focused, #custom-ws8.focused,
+#custom-ws9.focused, #custom-ws10.focused {
+    background: @accent;
+    color: @accent-ink;
+    font-weight: 700;
+}
+
+/* ── module states ──────────────────────────────────────────────────── */
+
+
+#pulseaudio.muted,
+#pulseaudio.source-muted {
+    color: @fg-faint;
+}
+
+#network.disconnected,
+#network.disabled {
+    color: @crit;
+}
+
+#temperature.critical {
+    color: @crit;
+    background-color: @crit-soft;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @ok;
+}
+
+#battery.warning:not(.charging) {
+    color: @warn;
+}
+
+#battery.critical:not(.charging) {
+    color: @crit;
+    background-color: @crit-soft;
+    animation-name: blink;
+    animation-duration: 0.8s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes blink {
+    to {
+        color: @fg-faint;
+    }
+}
+
+#idle_inhibitor.activated {
+    color: @warn;
+    background-color: @surface;
+}
+
+/* ── tray ───────────────────────────────────────────────────────────── */
+
+#tray {
+    padding: 0 8px 0 6px;
+    /* GTK3 has no grayscale filter, and the tray draws app-supplied pixbufs
+       rather than themed icons, so fading is the only available muting. */
+    opacity: 0.5;
+}
+
+#tray:hover {
+    opacity: 1;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: @crit-soft;
+    border-radius: 10px;
+}
+
+/* ── misc bits ──────────────────────────────────────────────────────── */
+
+#custom-separator {
+    padding: 0 5px;
+    font-size: 22px;
+    color: rgba(255, 255, 255, 0.22);
+}
+
+#custom-power {
+    padding: 0 12px;
+    margin: 3px 0;
+    border-radius: 12px;
+    font-size: 22px;
+    color: @fg-faint;
+    transition-property: background-color, color;
+    transition-duration: 150ms;
+}
+
+#custom-power:hover {
+    background-color: @crit-soft;
+    color: @crit;
+}
+
+/* ── launcher + now playing ─────────────────────────────────────────── */
+
+#custom-logo {
+    padding: 0 10px 0 12px;
+    margin: 3px 0;
+    border-radius: 12px;
+    font-size: 22px;
+    color: @accent;
+    transition-property: background-color;
+    transition-duration: 150ms;
+}
+
+#custom-logo:hover {
+    background-color: @accent-soft;
+}
+
+#mpris {
+    padding: 0 14px 0 10px;
+    margin: 3px 0;
+    border-radius: 12px;
+    font-size: 22px;
+    color: @fg-dim;
+    transition-property: background-color, color;
+    transition-duration: 150ms;
+}
+
+#mpris:hover {
+    background-color: @surface-hi;
+    color: @fg;
+}
+
+#mpris.paused {
+    color: @fg-faint;
+}
+
+#mode {
+    padding: 0 12px;
+    margin: 3px;
+    border-radius: 12px;
+    background-color: @surface-hi;
+    color: @accent;
+    font-weight: 600;
+}
+
+/* Tooltips are separate GTK popup windows: they do NOT inherit the font or
+   colour set on window#waybar, which is why the calendar rendered in the
+   default proportional font and its space-padded columns fell out of line. */
+tooltip {
+    background: @bg-solid;
+    border: 1px solid @divider;
+    border-radius: 12px;
+    box-shadow: 0 8px 22px @shadow;
+}
+
+tooltip label {
+    font-family: "Iosevka Nerd Font", monospace;
+    font-size: 22px;
+    color: @fg-dim;
+    padding: 10px 13px;
+}

@@ -1,0 +1,23 @@
+/* capsule — one continuous floating bar.
+   Closest to the reference screenshot: a single rounded slab over the desktop. */
+
+window#waybar {
+    background: @bg;
+    border: 1px solid @edge;
+    border-radius: 19px;
+    box-shadow: 0 6px 18px @shadow;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0 6px;
+    box-shadow: none;
+}
+
+.modules-center {
+    margin: 0;
+}

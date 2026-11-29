@@ -1,13 +1,24 @@
 {
-    "margin-top" : 15,
-        "margin-left": 15,
-        "margin-right": 15,
-        "height" : 45,
+    "margin-top" : 8,
+        "margin-left": 8,
+        "margin-right": 8,
+        "height" : 54,
         "modules-left": [
+            "custom/logo",
             "hyprland/window"
         ],
         "modules-center": [
-            "hyprland/workspaces",
+            "mpris",
+            "custom/ws1",
+            "custom/ws2",
+            "custom/ws3",
+            "custom/ws4",
+            "custom/ws5",
+            "custom/ws6",
+            "custom/ws7",
+            "custom/ws8",
+            "custom/ws9",
+            "custom/ws10",
             "custom/separator",
             "tray",
         ],
@@ -27,58 +38,21 @@
             "rewrite": { "": " " },
             "separate-outputs": true,
         },
-        "hyprland/workspaces": {
-            "format": "{icon} {windows}",
-            "on-click": "activate",
-            "format-icons": {
-//                "active": " ",
-//                "1": "甲",
-//                "2": "乙",
-//                "3": "丙",
-//                "4": "丁",
-//                "5": "戊",
-//                "6": "己",
-//                "7": "庚",
-//                "8": "辛",
-//                "9": "壬",
-//                "10": "癸",
-                "1": "壹",
-                "2": "贰",
-                "3": "叁",
-                "4": "肆",
-                "5": "伍",
-                "6": "陆",
-                "7": "柒",
-                "8": "捌",
-                "9": "玖",
-                "10": "拾",
-            },
-            "sort-by-number": true,
-            "persistent-workspaces": {
-               "*": 10 // 9 workspaces by default on every monitor
-            },
-            // "window-rewrite-default": "", // Fallback icon for any other open window
-            // "window-rewrite": {
-            //     "class<kitty>": "",
-            //     "class<kitty>,title<.*Neovim.*>": ""
-            // },
-        },
-
         "clock": {
-            "format": "  {:%a, %b %d, %R}",
+            "format": " {:%a, %b %d, %R}",
             "format-alt": "  {:%H:%M}",
-            "tooltip-format": "<span size='15pt' color='#cad3f5' font='TerminessTTF Nerd Font'>{calendar}</span>",
+            "tooltip-format": "{calendar}",
         },
         "cpu": {
-            "format": "   {usage}%",
+            "format": "  {usage}%",
             "tooltip": false
         },
         "memory": {
-            "format": "   {}%"
+            "format": "  {}%"
         },
         "temperature": {
             "critical-threshold": 80,
-            "format": "{icon}  {temperatureC}°C",
+            "format": "{icon} {temperatureC}°C",
             "format-icons": ["", "", ""]
         },
         "battery": {
@@ -94,7 +68,7 @@
             "format-icons": ["", "", "", "", ""]
         },
         "network": {
-            "format-wifi": "   {signalStrength}%",
+            "format-wifi": "  {signalStrength}%",
             "format-ethernet": "{cidr}  ",
             "tooltip-format": "{ifname} via {gwaddr}  ",
             "format-linked": "{ifname} (No IP)  ",
@@ -102,12 +76,12 @@
             "format-alt": "{ifname}: {ipaddr}/{cidr}"
         },
         "pulseaudio": {
-            "format": "{icon}  {volume}%  {format_source}",
+            "format": "{icon} {volume}%  {format_source}",
             "format-bluetooth": "{volume}% {icon} {format_source}",
             "format-bluetooth-muted": "󰟎  {icon} {format_source}",
             "format-muted": "󰟎  {volume}%  {format_source}", 
-            "format-source": "  {volume}%",
-            "format-source-muted": "  {volume}%",
+            "format-source": " {volume}%",
+            "format-source-muted": " {volume}%",
             "format-icons": {
                 "headphone": "",
                 "hands-free": "",
@@ -120,19 +94,107 @@
             "on-click": "pavucontrol"
         },
         "tray": {
-            "foramt": "<span color='#cad3f5'> {icon} </span>",
-            "icon-size": 20,
+            "icon-size": 24,
             "spacing": 10,
             "icon-theme": "locolor",
         },
         "custom/power": {
-            "format" : "<span color='#cad3f5'> 󰇙  </span>",
+            "format" : " ",
             "tooltip": false,
             "on-click": "wlogout -b 4",
         },
         "custom/separator": {
-            "format": "<span color='#cad3f5'> 󰇙 </span>",
+            "format": " 󰇙 ",
             "tooltip": false,
             "interval": "once",
+        },
+        "mpris": {
+            "format": "  {dynamic}",
+            "format-paused": "󰏤  {dynamic}",
+            "format-stopped": "",
+            "dynamic-order": ["title", "artist"],
+            "dynamic-separator": "  ·  ",
+            "dynamic-len": 40,
+            "status-icons": { "playing": "", "paused": "󰏤", "stopped": "" },
+            "tooltip-format": "{player}\n{title}\n{artist} — {album}",
+            "on-click": "playerctl play-pause",
+            "on-scroll-up": "playerctl previous",
+            "on-scroll-down": "playerctl next",
+        },
+        "custom/logo": {
+            "format": "",
+            "tooltip": false,
+            "on-click": "rofi -show-icons -show drun",
+        }
+,
+        "custom/ws1": {
+            "exec": "~/.config/waybar/scripts/workspaces.sh 1",
+            "signal": 8,
+            "return-type": "json",
+            "tooltip": true,
+            "on-click": "hyprctl dispatch hl.dsp.focus{workspace=1}"
+        },
+        "custom/ws2": {
+            "exec": "~/.config/waybar/scripts/workspaces.sh 2",
+            "signal": 8,
+            "return-type": "json",
+            "tooltip": true,
+            "on-click": "hyprctl dispatch hl.dsp.focus{workspace=2}"
+        },
+        "custom/ws3": {
+            "exec": "~/.config/waybar/scripts/workspaces.sh 3",
+            "signal": 8,
+            "return-type": "json",
+            "tooltip": true,
+            "on-click": "hyprctl dispatch hl.dsp.focus{workspace=3}"
+        },
+        "custom/ws4": {
+            "exec": "~/.config/waybar/scripts/workspaces.sh 4",
+            "signal": 8,
+            "return-type": "json",
+            "tooltip": true,
+            "on-click": "hyprctl dispatch hl.dsp.focus{workspace=4}"
+        },
+        "custom/ws5": {
+            "exec": "~/.config/waybar/scripts/workspaces.sh 5",
+            "signal": 8,
+            "return-type": "json",
+            "tooltip": true,
+            "on-click": "hyprctl dispatch hl.dsp.focus{workspace=5}"
+        },
+        "custom/ws6": {
+            "exec": "~/.config/waybar/scripts/workspaces.sh 6",
+            "signal": 8,
+            "return-type": "json",
+            "tooltip": true,
+            "on-click": "hyprctl dispatch hl.dsp.focus{workspace=6}"
+        },
+        "custom/ws7": {
+            "exec": "~/.config/waybar/scripts/workspaces.sh 7",
+            "signal": 8,
+            "return-type": "json",
+            "tooltip": true,
+            "on-click": "hyprctl dispatch hl.dsp.focus{workspace=7}"
+        },
+        "custom/ws8": {
+            "exec": "~/.config/waybar/scripts/workspaces.sh 8",
+            "signal": 8,
+            "return-type": "json",
+            "tooltip": true,
+            "on-click": "hyprctl dispatch hl.dsp.focus{workspace=8}"
+        },
+        "custom/ws9": {
+            "exec": "~/.config/waybar/scripts/workspaces.sh 9",
+            "signal": 8,
+            "return-type": "json",
+            "tooltip": true,
+            "on-click": "hyprctl dispatch hl.dsp.focus{workspace=9}"
+        },
+        "custom/ws10": {
+            "exec": "~/.config/waybar/scripts/workspaces.sh 10",
+            "signal": 8,
+            "return-type": "json",
+            "tooltip": true,
+            "on-click": "hyprctl dispatch hl.dsp.focus{workspace=10}"
         }
 }

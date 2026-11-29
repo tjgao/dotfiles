@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.6.1",
+  "lastChangelogVersion": "1.7.0",
   "defaultProvider": "deepseek",
   "defaultModel": "deepseek-flash",
   "defaultThinkingLevel": "medium",
@@ -16,11 +16,11 @@
     "npm:@hypabolic/pi-hypa"
   ],
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:auto-permission-system\",\"scope\":\"user\"}": "7.1.0",
+    "{\"source\":\"npm:auto-permission-system\",\"scope\":\"user\"}": "7.2.1",
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:pi-open-tui\",\"scope\":\"user\"}": "0.4.7",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
-    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.2",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.3",
     "{\"source\":\"npm:pi-compact-tools\",\"scope\":\"user\"}": "0.18.0",
     "{\"source\":\"npm:pi-smart-compact\",\"scope\":\"user\"}": "10.9.0"
   }
