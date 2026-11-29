@@ -93,25 +93,25 @@ navigate_workspace_down = "j"
 # navigate_pane_right = "l"     # right arrow always focuses the pane to the right
 
 [[keys.command]]
-key = "ctrl+h"
+key = "alt+h"
 type = "plugin_action"
 command = "vim-herdr-navigation.left"
 description = "navigate left (vim/herdr)"
 
 [[keys.command]]
-key = "ctrl+j"
+key = "alt+j"
 type = "plugin_action"
 command = "vim-herdr-navigation.down"
 description = "navigate down (vim/herdr)"
 
 [[keys.command]]
-key = "ctrl+k"
+key = "alt+k"
 type = "plugin_action"
 command = "vim-herdr-navigation.up"
 description = "navigate up (vim/herdr)"
 
 [[keys.command]]
-key = "ctrl+l"
+key = "alt+l"
 type = "plugin_action"
 command = "vim-herdr-navigation.right"
 description = "navigate right (vim/herdr)"
