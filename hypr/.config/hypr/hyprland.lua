@@ -288,13 +288,13 @@ bind(mainMod .. " + PERIOD", dsp.layout("swapprev"))
 bind(mainMod .. " + TAB", dsp.focus({ workspace = "previous" }))
 
 -- Volume
-bind(mainMod .. " + Page_Up", dsp.exec_cmd("amixer -q set Master 5%+"))
-bind(mainMod .. " + Page_Down", dsp.exec_cmd("amixer -q set Master 5%-"))
-bind(mainMod .. " + SHIFT + Page_Up", dsp.exec_cmd("amixer -q set Master 1%+"))
-bind(mainMod .. " + SHIFT + Page_Down", dsp.exec_cmd("amixer -q set Master 1%-"))
-bind(mainMod .. " + Home", dsp.exec_cmd("amixer -q set Master 0%"))
-bind(mainMod .. " + End", dsp.exec_cmd("amixer -q set Master 100%"))
-bind(mainMod .. " + INSERT", dsp.exec_cmd(localBin .. "/switch_audio.sh"))
+bind(mainMod .. " + Up", dsp.exec_cmd("amixer -q set Master 5%+"))
+bind(mainMod .. " + Down", dsp.exec_cmd("amixer -q set Master 5%-"))
+bind(mainMod .. " + SHIFT + Up", dsp.exec_cmd("amixer -q set Master 1%+"))
+bind(mainMod .. " + SHIFT + Down", dsp.exec_cmd("amixer -q set Master 1%-"))
+bind(mainMod .. " + Left", dsp.exec_cmd("amixer -q set Master 0%"))
+bind(mainMod .. " + Right", dsp.exec_cmd("amixer -q set Master 100%"))
+bind(mainMod .. " + Page_Down", dsp.exec_cmd(localBin .. "/switch_audio.sh"))
 
 -- Screenshots
 bind(mainMod .. " + PRINT", dsp.exec_cmd(localBin .. "/screenshot.py --clipboard --notify"))
